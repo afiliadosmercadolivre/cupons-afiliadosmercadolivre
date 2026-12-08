@@ -247,22 +247,68 @@ HTML = """\
     .empty{{grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed #444;border-radius:var(--radius);color:#aaa;font-weight:700}}
     .footer{{text-align:center;color:#777;font-size:11px;font-weight:600;padding:10px 24px 30px}}
     @media(max-width:700px){{.hdr{{padding:10px 16px;flex-wrap:wrap}}.nav{{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}}.nav a{{white-space:nowrap}}.updated{{margin-left:auto}}.hero,.toolbar{{padding-left:16px;padding-right:16px}}.list{{padding-left:16px;padding-right:16px}}.group-grid{{padding:10px;grid-template-columns:1fr}}.category-summary{{padding:14px}}input{{margin-left:0;width:100%}}}}
+    /* Tema natalino */
+    :root{{
+      --yellow:#E3B341;--yellow-dark:#C7932E;--green:#174734;--green-mid:#245C43;
+      --black:#F6F2E8;--panel:#FFFEF9;--text:#23352B;--muted:#66736B;--border:#DED9CD;
+    }}
+    body{{background:var(--black);color:var(--text)}}
+    .hdr{{background:#174734;border-color:#2C6549}}
+    .brand-pill{{background:#E3B341;color:#174734}}
+    .brand-sub,.updated{{color:#EAF2EC}}
+    .nav a{{color:#F2F6F2;border-color:rgba(255,255,255,.35)}}
+    .nav a:hover,.nav a.active{{background:#E3B341;border-color:#E3B341;color:#174734}}
+    .nav a.natal-link{{background:#B53643;border-color:#B53643;color:#fff}}
+    .hero{{background:linear-gradient(135deg,#174734 0%,#245C43 100%);border-color:#2C6549}}
+    .hero h1{{color:#FFFEF9}}
+    .eyebrow{{color:#F2C75C}}
+    h1 span{{color:#F2C75C}}
+    .hero p{{color:rgba(255,255,255,.78)}}
+    .today{{border-color:#C7D9C9;background:#E8F1E7;color:#174734}}
+    .toolbar{{background:#FBF9F2;border-color:#DED9CD}}
+    .count{{color:#66736B}}
+    select,input{{background:#FFFEF9;border-color:#D7DCCE;color:#23352B}}
+    select:focus,input:focus{{border-color:#2E7046}}
+    input::placeholder{{color:#7C877F}}
+    .category-section{{background:#FFFEF9;border-color:#DED9CD}}
+    .category-summary{{background:#EAF0E8;color:#174734}}
+    .category-summary:hover{{background:#DEE9DC}}
+    .category-dot{{background:#B53643;box-shadow:0 0 12px rgba(181,54,67,.25)}}
+    .category-count{{color:#66736B}}
+    .category-chevron{{color:#B53643}}
+    .card{{background:linear-gradient(155deg,#FFFEF9 0%,#F7F3E8 100%);border-color:#DED9CD;box-shadow:0 8px 22px rgba(31,60,43,.09)}}
+    .vertical{{background:#174734;color:#FFF9EA}}
+    .offer-date{{background:#F5EDD7;color:#725414}}
+    .prices{{background:#F5F1E6;border-color:#DED9CD}}
+    .price-label{{color:#66736B}}
+    .price-value{{color:#7B837D}}
+    .price-value.sale{{color:#B53643}}
+    .detail{{background:#FFFEF9;border-color:#DED9CD}}
+    .detail-label{{color:#66736B}}
+    .detail-value{{color:#23352B}}
+    .extra{{color:#46564C;background:#F3EFE5;border-color:#B53643}}
+    .code{{color:#A22E3C}}
+    .link{{background:#174734;color:#F2C75C}}
+    .link:hover{{background:#245C43}}
+    .link.disabled{{background:#E4E1D8;color:#788079}}
+    .empty{{border-color:#D7DCCE;color:#66736B}}
   </style>
 </head>
 <body>
 <header class="hdr">
-  <a class="brand" href="ofertas-diarias.html"><span class="brand-pill">OFERTAS DE HOJE</span><span class="brand-sub">Black Friday • Afiliados</span></a>
+  <a class="brand" href="ofertas-diarias.html"><span class="brand-pill">OFERTAS DE HOJE</span><span class="brand-sub">Natal • Afiliados</span></a>
   <nav class="nav">
     <a href="index.html">Cupons</a>
     <a href="ganhos-extras.html">Ganhos Extras</a>
     <a href="cupons-extras.html">Cupons Extras</a>
     <a class="active" href="ofertas-diarias.html">Ofertas de hoje</a>
+    <a class="natal-link" href="virais-natal.html">🎄 Virais para Natal</a>
   </nav>
   <span class="updated">Atualizado em {generated_at}</span>
 </header>
 <section class="hero">
   <div class="hero-inner">
-    <div><div class="eyebrow">11.11 • Black Friday</div><h1>Ofertas <span>de hoje</span></h1><p>Produtos enviados pelo time Comercial, válidos para a data de hoje.</p></div>
+    <div><div class="eyebrow">Especial de Natal</div><h1>Ofertas <span>de hoje</span></h1><p>Produtos enviados pelo time Comercial, válidos para a data de hoje.</p></div>
     <div class="today" id="today-label"></div>
   </div>
 </section>
