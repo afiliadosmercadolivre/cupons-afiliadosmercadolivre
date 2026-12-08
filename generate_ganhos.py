@@ -194,31 +194,45 @@ HTML = """\
       .hdr-link{{white-space:nowrap}}
       .hdr-ts{{margin-left:auto}}
     }}
-    /* Tema sazonal 11.11 / Black Friday */
+    /* Tema natalino */
     :root {{
-      --yellow:#FFE600;--yellow-dark:#D6C200;--blue:#080808;--blue-mid:#151515;
-      --white:#171717;--bg:#050505;--text:#F5F5F5;--muted:#B0B0B0;--border:#343434;
+      --yellow:#E3B341;--yellow-dark:#C7932E;--blue:#174734;--blue-mid:#245C43;
+      --white:#FFFEF9;--bg:#F6F2E8;--text:#23352B;--muted:#66736B;--border:#DED9CD;
+      --green:#2E7046;--red:#B53643;--orange:#B86D2E;--purple:#956E22;
     }}
-    .hero-left h1{{color:#FFFFFF}}
-    .hdr{{background:#060606;border-bottom:1px solid #292929}}
-    .hdr-pill{{background:var(--yellow);color:#050505}}
-    .hdr-sub,.hdr-ts{{color:#B7B7B7;opacity:1}}
-    .hdr-link{{color:#DDD;border-color:#4A4A4A}}
-    .hdr-link.active{{background:var(--yellow);border-color:var(--yellow);color:#050505}}
-    .hero{{background:#0A0A0A}}
-    .toolbar{{background:#111;border-color:#292929}}
-    .search{{background:#181818;color:var(--text)}}
-    .search::placeholder{{color:#888}}
-    .card{{background:#151515}}
-    .card-action{{border-color:#333}}
-    .empty{{background:#141414}}
-    .disclaimer p{{background:#141414;color:#B8B8B8}}
-    .footer{{border-color:#292929}}
-
-    .pill-hoje,.expiry-pill.hoje{{background:#3A1D26;color:#FF7891}}
-    .pill-breve,.expiry-pill.breve{{background:#3A281A;color:#FF9A55}}
-    .expiry-pill.ok{{background:#153322;color:#62E69A}}
-
+    .hero-left h1{{color:#FFFEF9}}
+    .hero-left h1 span{{color:#F2C75C}}
+    .hdr{{background:#174734;border-bottom:1px solid #2C6549}}
+    .hdr-pill{{background:#E3B341;color:#174734}}
+    .hdr-sub,.hdr-ts{{color:#EAF2EC;opacity:1}}
+    .hdr-link{{color:#F2F6F2;border-color:rgba(255,255,255,.35);opacity:.9}}
+    .hdr-link.active{{background:#E3B341;border-color:#E3B341;color:#174734}}
+    .hdr-link.natal-link{{background:#B53643;border-color:#B53643;color:#fff;opacity:1}}
+    .hero{{background:linear-gradient(135deg,#174734 0%,#245C43 100%)}}
+    .hero-left p{{color:rgba(255,255,255,.78)}}
+    .hero-stat{{background:rgba(255,255,255,.09);border-color:rgba(227,179,65,.4)}}
+    .hero-stat-n{{color:#F2C75C}}
+    .hero-stat-l{{color:rgba(255,255,255,.72)}}
+    .toolbar{{background:#FBF9F2;border-color:#DED9CD}}
+    .search{{background:#FFFEF9;color:#23352B}}
+    .search::placeholder{{color:#7C877F}}
+    .card{{background:#FFFEF9}}
+    .card-action{{border-color:#DED9CD}}
+    .empty{{background:#FFFEF9}}
+    .disclaimer p{{background:#FFFEF9;color:#5F6C63}}
+    .footer{{border-color:#DED9CD}}
+    .pill-site,.site-pill,.expiry-pill.ok{{background:#E6F1E6;color:#28623D}}
+    .pill-cat{{background:#EAF0E8;color:#174734}}
+    .pill-hot,.expiry-pill.breve{{background:#FBF0DA;color:#935A18}}
+    .pill-expira,.expiry-pill.hoje{{background:#F8E7E8;color:#A22E3C}}
+    .container-link{{background:#F5EDD7;border-color:#E6D29B;color:#725414}}
+    .container-link:hover{{background:#EFE1B9}}
+    .card-badge{{background:#174734}}
+    .card.hoje .card-badge{{background:#B53643}}
+    .num-val.purple{{color:#956E22}}
+    .card.site .card-badge{{background:#2E7046}}
+    .copy-btn{{background:#E3B341;color:#174734}}
+    .copy-btn:hover{{background:#C7932E}}
   </style>
 </head>
 <body>
@@ -232,6 +246,7 @@ HTML = """\
     <a class="hdr-link active" href="ganhos-extras.html">Ganhos Extras</a>
     <a class="hdr-link" href="cupons-extras.html">Cupons Extras</a>
     <a class="hdr-link" href="ofertas-diarias.html">Ofertas de hoje</a>
+    <a class="hdr-link natal-link" href="virais-natal.html">🎄 Virais para Natal</a>
   </nav>
   <span class="hdr-ts">Atualizado em {generated_at}</span>
 </header>
@@ -257,7 +272,7 @@ HTML = """\
 <div class="disclaimer">
   <p>⚠️ <strong>Atenção:</strong> Os ganhos extras listados podem ser encerrados antecipadamente sem aviso prévio. Sempre verifique a validade antes de divulgar.</p>
 </div>
-<div class="footer">Fonte: Planejamento Estratégico Mensal — Afiliados Mercado Livre · Atualização automática a cada hora</div>
+<div class="footer">Fonte: Planejamento Estratégico Mensal — Afiliados Mercado Livre · Atualização automática</div>
 <script>
 const ITEMS = {items_json};
 function dl(s){{
