@@ -60,9 +60,11 @@ PAGES = {
     "last-minute": {"script": f"{SCRIPT_PREFIX}generate_last_minute.py", "output": "ofertas-diarias.html", "var": "ITEMS",
                     "required": ["produto", "vertical", "data_oferta", "url", "preco_de", "preco_por"],
                     "date_field": "data_oferta", "exact_today": True},
+    "virais-natal": {"script": f"{SCRIPT_PREFIX}generate_virais_natal.py", "output": "virais-natal.html", "var": "ITEMS",
+                    "required": ["categoria", "produto", "url"]},
 }
 
-NAV_LINKS = ["index.html", "ganhos-extras.html", "cupons-extras.html", "ofertas-diarias.html"]
+NAV_LINKS = ["index.html", "ganhos-extras.html", "cupons-extras.html", "ofertas-diarias.html", "virais-natal.html"]
 # Termos que o time pediu para NÃO aparecerem como texto das páginas públicas
 FORBIDDEN = [r"budget", r"comiss"]
 BRT = timezone(timedelta(hours=-3))
