@@ -215,7 +215,7 @@ def parse_coupons(rows):
         dia_fim = safe_get(row, COL["dia_fim"])
         status_budget = safe_get(row, COL["status_budget"])
         if not acao or not dia_inicio or not dia_fim: continue
-        if status_budget != "Tem verba": continue
+        if status_budget != "Tem verba" and categoria_pt(acao) != "Seleção Vendedores": continue
         if not is_active(dia_fim): continue
         hora_inicio = safe_get(row, COL["hora_inicio"])
         if not is_started(dia_inicio, hora_inicio): continue
